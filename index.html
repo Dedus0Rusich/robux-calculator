@@ -1,226 +1,270 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0d12"><title>RBXWell — Robux Calculator</title>
 <style>
-:root{color-scheme:dark;--bg:#0b0d12;--surface:#181d28;--soft:#202634;--border:#ffffff1c;--text:#f2f4fa;--muted:#a2acbd;--accent:#b9caff;--accent-bg:#7c9cff1a;--green:#a7edc4;--ease:cubic-bezier(.22,1,.36,1)}
-html[data-theme=amoled]{--bg:#000;--surface:#000;--soft:#0a0a0a;--border:#252525;--accent:#eee;--accent-bg:#ffffff12}
-html[data-theme=oled]{--bg:#000;--surface:#0a0a10;--soft:#0d0d16;--border:#27243b;--accent:#ccbaff;--accent-bg:#a57dff1a}
+:root{color-scheme:dark;--bg:#0b0d12;--surface:#161b26;--soft:#202736;--border:#ffffff1c;--text:#f2f4fa;--muted:#a2acbd;--accent:#b9caff;--accentbg:#7c9cff1a;--green:#a7edc4;--ease:cubic-bezier(.22,1,.36,1)}
+html[data-theme=amoled]{--bg:#000;--surface:#000;--soft:#0a0a0a;--border:#262626;--accent:#eee;--accentbg:#ffffff12}
+html[data-theme=oled]{--bg:#000;--surface:#0a0a10;--soft:#0f0f19;--border:#2a2640;--accent:#ccbaff;--accentbg:#a57dff1a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{margin:0;padding:20px 14px calc(30px + env(safe-area-inset-bottom));background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+body{margin:0;padding:20px 14px calc(30px + env(safe-area-inset-bottom));background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 0 0,#7699ff22,transparent 65%),radial-gradient(600px 400px at 100% 0,#a979ff18,transparent 65%);pointer-events:none}
+html[data-theme=amoled] body::before{display:none}
 main{max-width:570px;margin:auto}
-button,input,select{font:inherit;color:inherit}
-button,select{cursor:pointer}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}
+button,input,select{border:1px solid var(--border);border-radius:14px;background:var(--soft);padding:11px;transition:transform .18s var(--ease),border-color .2s,background-color .2s,opacity .2s,box-shadow .2s}
+button:active:not(:disabled){transform:scale(.97)}
 button:disabled{cursor:default;opacity:.5}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
-select,button,input{border:1px solid var(--border);border-radius:13px;background:var(--soft);padding:11px}
-button{transition:transform .18s var(--ease),border-color .2s,background-color .2s,box-shadow .2s,opacity .2s;will-change:transform}
-button:not(:disabled):hover{transform:translateY(-1px)}
-button:not(:disabled):active{transform:scale(.97)}
-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:7px;font-weight:800;letter-spacing:-.5px}
-.logo{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--accent);color:#111;font-size:12px}
-.clock{flex:1;min-width:150px;text-align:center;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
-.clock small{display:block;margin-bottom:4px;color:var(--muted);font-weight:400}
-select{font-size:12px}
-.card{padding:20px;margin-bottom:14px;border:1px solid var(--border);border-radius:24px;background:var(--surface);content-visibility:auto;contain-intrinsic-size:auto 300px;animation:rise .55s var(--ease) both}
-.card:nth-of-type(2){animation-delay:.04s}.card:nth-of-type(3){animation-delay:.08s}.card:nth-of-type(4){animation-delay:.12s}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:7px;font-weight:800;font-size:16px;letter-spacing:-.5px}
+.logo{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--accent);color:#101016;font-size:12px}
+.clock{flex:1;min-width:150px;text-align:center;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}.clock small{display:block;font-weight:400;color:var(--muted);margin-bottom:3px}
+select{font-size:12px;width:108px}
+.card{margin-bottom:14px;padding:20px;border:1px solid var(--border);border-radius:24px;background:var(--surface);animation:rise .5s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
-h2{margin:0 0 14px;color:var(--muted);font-size:14px;font-weight:650}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.heading h2{margin:0}
-.segment{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.segment button{min-height:44px;font-size:13px;font-weight:700;color:var(--muted)}
-.segment .active{background:var(--accent);border-color:var(--accent);color:#111}
-.amount-label{display:block;margin:18px 0 10px;color:var(--muted);font-size:14px}
-.amount-wrap{position:relative}
-#amount{width:100%;padding:17px 70px 17px 16px;font-size:28px;font-weight:700}
-.symbol{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700}
-.action{color:var(--accent);font-size:12px;font-weight:650}
-.wide{width:100%;margin-top:10px}
-.check{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px}
-.check input{width:19px;height:19px;padding:0;accent-color:var(--accent)}
-.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.box,.purchase{padding:15px;border:1px solid var(--border);border-radius:17px;background:var(--accent-bg)}
-.label{display:block;margin-bottom:7px;color:var(--accent);font-size:11px;line-height:1.4}
-.value{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h2{margin:0 0 14px;font-size:14px;color:var(--muted);font-weight:650}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.head h2{margin:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{min-height:44px;font-size:13px;font-weight:700;color:var(--muted)}
+.seg .on{background:var(--accent);border-color:var(--accent);color:#11131b}
+.lab{display:block;margin:18px 0 10px;color:var(--muted);font-size:14px}
+.wrap{position:relative}#amount{width:100%;padding:17px 70px 17px 16px;font-size:28px;font-weight:700;border-radius:17px}
+.sym{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700}
+.act{color:var(--accent);font-size:12px;font-weight:650;min-height:40px}.wide{width:100%;margin-top:10px}
+.switch{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;padding:0;border-radius:99px;position:relative}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:transform .25s var(--ease),background .2s}
+.switch input:checked{background:var(--accent)}.switch input:checked::after{transform:translateX(18px);background:#11131b}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.box,.buy{padding:15px;border:1px solid var(--border);border-radius:17px;background:var(--accentbg)}
+.l{display:block;margin-bottom:7px;color:var(--accent);font-size:11px;line-height:1.4}
+.v{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .note{margin:12px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
-.packs,.passes{display:grid;gap:9px}
-.pack{display:flex;align-items:center;gap:10px;width:100%;padding:14px 12px;text-align:left;border-radius:18px}
-.info{flex:1;min-width:0}
-.name{display:block;font-size:16px;font-weight:750}
+.packs{display:grid;gap:9px}
+.pack{display:flex;align-items:center;gap:10px;width:100%;padding:14px 12px;border-radius:18px;text-align:left}
+.pack:hover:not(:disabled){transform:translateY(-1px)}
+.pack.best{border-color:#69bc8b;background:#4ade8011}
+.sel{border-color:var(--accent)!important;box-shadow:inset 0 0 0 1px var(--accent)}
+.info{flex:1;min-width:0}.name{display:block;font-size:16px;font-weight:750}
 .sub{display:block;margin-top:4px;color:var(--muted);font-size:11px;line-height:1.5}
-.sub.green{color:var(--green)}
-.badge{max-width:100px;font-size:10px;text-align:center;color:var(--green)}
-.best{border-color:#69bc8b}
-.selected{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.purchase{margin-top:15px;animation:pop .35s var(--ease)}
-@keyframes pop{from{opacity:0;transform:scale(.97)}}
-.purchase h3{margin:0 0 12px;font-size:15px}
-.row{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px}
-.row span{color:var(--muted)}.row strong{text-align:right}
-.remaining{margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
-.remaining .value{color:var(--green)}
+.bon{display:block;margin-top:5px;color:var(--green);font-size:12px;font-weight:600}
+.badge{max-width:100px;text-align:center;color:var(--green);font-size:10px}
+.pack:disabled .badge{color:var(--muted)}
+.buy{margin-top:15px;animation:rise .35s var(--ease) both}
+.buy h3{margin:0 0 12px;font-size:15px}
+.row{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px}.row span{color:var(--muted)}.row strong{text-align:right}
+.rem{margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}.rem .v{color:var(--green)}
 .arrows{display:flex;gap:6px}.arrows button{width:36px;height:36px;padding:0;font-size:18px}
 .track{display:flex;gap:12px;overflow-x:auto;padding:3px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
 .plan{flex:0 0 84%;scroll-snap-align:start;padding:20px;border:1px solid var(--border);border-radius:20px;background:var(--soft);transition:border-color .2s,box-shadow .2s}
-.plan h3{margin:0 0 8px;font-size:22px}
-.plan-price{color:var(--accent);font-size:23px;font-weight:800}
-.games{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.game{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border-radius:20px}
-.game-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--accent-bg);font-size:30px;transition:transform .35s var(--ease)}
-.game.open .game-icon{transform:rotate(-8deg) scale(1.1)}
-.game-name{font-weight:750;font-size:14px;text-align:center}
-.game-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease),opacity .3s,margin .4s var(--ease);opacity:0;margin-top:0}
-.game-panel.open{grid-template-rows:1fr;opacity:1;margin-top:14px}
-.game-panel>div{overflow:hidden;min-height:0}
-.pass{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px;text-align:left;border-radius:15px}
-.pass-count{min-width:30px;padding:5px 7px;border-radius:10px;background:var(--accent-bg);color:var(--accent);font-size:12px;font-weight:800;text-align:center}
-.gift{margin-top:12px}.gift.on{background:var(--accent);color:#111;border-color:var(--accent)}
-.rate-input{width:135px;text-align:right}
-a{color:var(--accent);font-size:12px;line-height:1.6}
-footer{padding:5px 8px;text-align:center}footer a{display:inline-block;margin-top:12px}
-#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:18px;background:#05060a;transition:opacity .6s ease,visibility .6s,transform .6s var(--ease)}
-#splash.hide{opacity:0;visibility:hidden;transform:scale(1.06);pointer-events:none}
-#splash svg{width:132px;height:132px;overflow:visible;animation:logo 1s var(--ease) both}
-.mark{fill:none;stroke:#b9caff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s .1s ease forwards}
-.hole{fill:none;stroke:#b9caff;stroke-width:6;stroke-dasharray:90;stroke-dashoffset:90;animation:draw .8s .5s ease forwards}
-.glow{fill:#7c9cff;opacity:0;filter:blur(20px);animation:glow 1.4s .2s ease forwards}
-.splash-title{font-size:30px;font-weight:850;letter-spacing:-1px;opacity:0;animation:text .8s .6s var(--ease) forwards}
-.splash-title b{color:#b9caff}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes logo{from{opacity:0;transform:scale(.6) rotate(-14deg)}}
-@keyframes glow{50%{opacity:.5}to{opacity:.12}}
-@keyframes text{from{opacity:0;transform:translateY(10px);letter-spacing:4px}to{opacity:1}}
-@media(max-width:390px){.clock{order:3;flex-basis:100%;font-size:14px}.brand{flex:1}.card{padding:15px}.value{font-size:19px}.plan{flex-basis:93%}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.plan h3{margin:0 0 8px;font-size:22px}.pp{color:var(--accent);font-size:23px;font-weight:800}.plan .act{width:100%;margin-top:14px}
+.games{display:grid;gap:10px;margin-top:14px}
+.game{border:1px solid var(--border);border-radius:20px;background:var(--soft);overflow:hidden;transition:border-color .25s,background-color .25s}
+.game.open{border-color:var(--accent);background:var(--accentbg)}
+.gh{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;border-radius:0;background:none;text-align:left}
+.gi{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--accentbg);font-size:24px;transition:transform .35s var(--ease)}
+.game.open .gi{transform:rotate(-8deg) scale(1.08)}
+.gn{display:block;font-size:17px;font-weight:750}.gc{display:block;margin-top:3px;color:var(--muted);font-size:11px}
+.chev{margin-left:auto;color:var(--muted);transition:transform .35s var(--ease)}.game.open .chev{transform:rotate(180deg)}
+.gb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}.game.open .gb{grid-template-rows:1fr}
+.gb>div{overflow:hidden;min-height:0}
+.gl{display:grid;gap:8px;padding:0 12px 14px}
+.pass{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px;border-radius:15px;text-align:left;opacity:0;transform:translateY(8px);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.game.open .pass{opacity:1;transform:none;transition:opacity .35s var(--ease),transform .35s var(--ease),border-color .2s,box-shadow .2s;transition-delay:calc(var(--i)*35ms)}
+.game.open .pass:active{transform:scale(.98);transition-delay:0s}
+.game.open .pass.holding{transform:scale(.97);border-color:var(--accent);transition-delay:0s}
+.hold{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .18s ease-out;pointer-events:none}
+.pass.holding .hold{transform:scaleX(1);transition:transform 2s linear}
+.pn{display:block;font-size:14px;font-weight:700}
+.cnt{min-width:30px;padding:5px 8px;border-radius:10px;background:var(--accentbg);color:var(--accent);font-size:12px;font-weight:800;text-align:center;transition:transform .25s var(--ease)}
+.cnt.pop{transform:scale(1.25)}
+.gnote{padding:0 14px 14px;margin:0}
+.a{display:inline-block;margin-top:12px;color:var(--accent);font-size:12px;text-decoration:none}
+.rate-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.rate-row label{color:var(--muted);font-size:13px}.rate-input{width:135px;text-align:right}
+footer{text-align:center;padding:5px 8px}
+dialog{width:min(92vw,430px);margin:auto auto 14px;padding:20px;border:1px solid var(--border);border-radius:24px;background:var(--surface);color:var(--text)}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+dialog[open]{animation:rise .3s var(--ease)}
+dialog h3{margin:0 0 4px;font-size:20px}dialog p{margin:0 0 6px;color:var(--muted);font-size:12px}
+.dbtns{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:16px}
+#splash{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg);transition:opacity .5s var(--ease),visibility .5s}
+#splash.out{opacity:0;visibility:hidden}
+.sp{display:grid;justify-items:center;gap:18px}
+.sp svg{width:120px;height:120px;filter:drop-shadow(0 0 22px #7c9cff66);animation:pop .9s var(--ease) both}
+.sp b{font-size:30px;letter-spacing:-1px;animation:rise .8s .25s var(--ease) both}
+.sp i{display:block;width:120px;height:3px;border-radius:9px;background:var(--border);overflow:hidden}
+.sp i::after{content:"";display:block;height:100%;background:var(--accent);transform:translateX(-100%);animation:load 1s .15s var(--ease) forwards}
+@keyframes pop{from{opacity:0;transform:scale(.5) rotate(-25deg)}}
+@keyframes load{to{transform:none}}
+@media(max-width:390px){.clock{order:3;flex-basis:100%;font-size:14px}.brand{flex:1}.card{padding:15px}.v{font-size:19px}.plan{flex-basis:93%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
 </style></head><body>
-<div id="splash" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="glow" cx="50" cy="50" r="38"/><path class="mark" d="M50 8 88 30 88 70 50 92 12 70 12 30Z"/><rect class="hole" x="38" y="38" width="24" height="24" rx="3"/></svg><div class="splash-title">RBX<b>Well</b></div></div>
+<div id="splash" aria-hidden="true"><div class="sp"><svg viewBox="0 0 120 120"><rect width="120" height="120" rx="30" fill="#b9caff"/><g transform="rotate(-12 60 60)"><path fill="#11131b" fill-rule="evenodd" d="M30 30h60v60H30zM48 48v24h24V48z"/></g></svg><b>RBXWell</b><i></i></div></div>
 <main>
 <header><div class="brand"><span class="logo">R$</span>RBXWell</div><div class="clock"><small id="city"></small><time id="clock">—</time></div><select id="language" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option><option value="uk">Українська</option><option value="be">Беларуская</option></select></header>
-
-<section class="card"><h2 data-t="games"></h2><div class="games" id="games"></div><div class="game-panel" id="panel"><div><div class="passes" id="passes"></div><button class="action gift wide" id="gift" type="button"></button><p class="note" data-t="giftHint"></p></div></div><section class="purchase" id="gamePurchase" hidden></section></section>
-
-<section class="card"><h2 data-t="theme"></h2><div class="segment" id="themes"><button data-theme="glass">Glass</button><button data-theme="amoled">AMOLED</button><button data-theme="oled">OLED</button></div></section>
-
-<section class="card"><h2 data-t="currency"></h2><div class="segment" id="currencies"><button data-code="BYN">BYN</button><button data-code="RUB">RUB</button><button data-code="UAH">UAH</button></div>
-<label for="amount" class="amount-label" data-t="budget"></label><div class="amount-wrap"><input id="amount" inputmode="decimal" autocomplete="off" placeholder="0"><span class="symbol" id="symbol"></span></div>
-<button class="action wide" id="calculate" type="button" data-t="calc"></button>
-<label class="check"><input type="checkbox" id="bonus"><span data-t="bonusToggle"></span></label><p class="note" data-t="bonusNote"></p>
-<div class="summary"><div class="box"><span class="label" data-t="usd"></span><div class="value" id="usd">—</div></div><div class="box"><span class="label" data-t="best"></span><div class="value" id="best">—</div></div></div>
-<p class="note" role="status" id="status"></p><p class="note" data-t="bestHint"></p></section>
-
-<section class="card"><h2 data-t="packs"></h2><div class="packs" id="packs"></div><section class="purchase" id="packPurchase" hidden></section></section>
-
-<section class="card"><div class="heading"><h2>Roblox Plus</h2><div class="arrows"><button id="prev" type="button" aria-label="Previous">‹</button><button id="next" type="button" aria-label="Next">›</button></div></div><p class="note" data-t="swipe"></p><div class="track" id="plans"></div><p class="note" data-t="subNote"></p><section class="purchase" id="plusPurchase" hidden></section></section>
-
-<section class="card"><div class="heading"><h2 data-t="rates"></h2><button class="action" id="refresh" type="button" data-t="refresh"></button></div><div id="rates"></div><p class="note" role="status" id="apiStatus"></p><p class="note" data-t="rateHint"></p><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By ExchangeRate-API</a></section>
-
-<footer><p class="note" data-t="footer"></p><a href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener noreferrer" data-t="official"></a></footer>
+<section class="card"><h2 data-t="games"></h2><p class="note" data-t="gamesHint" style="margin:0 0 4px"></p>
+<label class="switch"><input type="checkbox" id="gift"><span data-t="gift"></span></label><p class="note" data-t="giftNote" style="margin:8px 0 0"></p>
+<div class="games" id="games"></div><section class="buy" id="gameBuy" hidden></section></section>
+<section class="card"><h2 data-t="theme"></h2><div class="seg" id="themes"><button type="button" data-v="glass">Glass</button><button type="button" data-v="amoled">AMOLED</button><button type="button" data-v="oled">OLED</button></div></section>
+<section class="card"><h2 data-t="cur"></h2><div class="seg" id="currencies"><button type="button" data-v="BYN">BYN</button><button type="button" data-v="RUB">RUB</button><button type="button" data-v="UAH">UAH</button></div>
+<label class="lab" for="amount" data-t="amt"></label><div class="wrap"><input id="amount" inputmode="decimal" autocomplete="off" placeholder="0"><span class="sym" id="sym"></span></div>
+<button type="button" class="act wide" id="calc" data-t="calc"></button>
+<label class="switch"><input type="checkbox" id="bonus"><span data-t="bonus"></span></label><p class="note" data-t="bonusNote" style="margin:8px 0 0"></p>
+<div class="sum"><div class="box"><span class="l" data-t="usd"></span><div class="v" id="usd">—</div></div><div class="box"><span class="l" data-t="best"></span><div class="v" id="best">—</div></div></div>
+<p class="note" id="status" role="status"></p><p class="note" data-t="bestHint"></p></section>
+<section class="card"><h2 data-t="packs"></h2><div class="packs" id="packs"></div><section class="buy" id="packBuy" hidden></section></section>
+<section class="card"><div class="head"><h2>Roblox Plus</h2><div class="arrows"><button type="button" id="prev" aria-label="Previous">‹</button><button type="button" id="next" aria-label="Next">›</button></div></div><p class="note" data-t="swipe" style="margin:0 0 14px"></p><div class="track" id="plans"></div><p class="note" data-t="plusNote"></p><section class="buy" id="plusBuy" hidden></section></section>
+<section class="card"><div class="head"><h2 data-t="rates"></h2><button type="button" class="act" id="refresh" data-t="refresh"></button></div><div id="rates"></div><p class="note" id="apiStatus" role="status"></p><p class="note" data-t="rateHint"></p><a class="a" href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By ExchangeRate-API</a></section>
+<footer><p class="note" data-t="footer"></p><a class="a" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener noreferrer" data-t="official"></a></footer>
 </main>
+<dialog id="sheet"><h3 id="sheetTitle"></h3><p id="sheetGame"></p><div id="sheetRows"></div><div class="dbtns"><button type="button" class="act" id="sheetPick"></button><button type="button" id="sheetClose" aria-label="Close">✕</button></div></dialog>
 <script>
-(()=>{'use strict';
-const T={
-ru:{theme:'Тема оформления',currency:'Валюта',budget:'Твоя сумма',calc:'Пересчитать',usd:'Бюджет в USD',best:'Выгодный пакет',bestHint:'Рекомендуется один доступный пакет с наибольшим количеством Robux за $1.',packs:'Пакеты Robux',games:'Игры',gift:'Подарок: выбрать до 2 раз',giftHint:'Скидка Cold War действует только на первый купленный донатный класс. Режим подарка позволяет выбрать один геймпасс два раза.',bonusToggle:'Считать с бонусом Roblox',bonusNote:'Бонус у пакетов разный (до 25%) и зависит от способа покупки. Проверьте на Roblox.',select:'Выбрать',chosen:'Выбрано',avail:'Доступно',short:'Не хватает',cost:'Стоимость',left:'Останется после покупки',perDollar:'Robux за $1',month:'/ месяц',monthly:'Robux каждый месяц',noMonthly:'Без ежемесячных Robux',subNote:'Ежемесячная подписка с автопродлением. Расчёт за один месяц.',after:'Останется после месяца',swipe:'Листайте карточки влево и вправо.',rates:'Курсы к 1 USD',refresh:'Обновить',loading:'Загрузка…',err:'Не удалось обновить курсы.',noRates:'Введите курс вручную или нажмите «Обновить».',manual:'Используется ручной курс.',src:'Курсы источника на',cache:'Сохранённый курс на',invalid:'Введите сумму не меньше нуля и курс больше нуля.',low:'Пока не хватает на минимальный пакет.',rateHint:'Курс — количество местной валюты за 1 USD. Можно ввести курс банка.',footer:'Цены и бонусы пакетов взяты с сайта Roblox. Итоговые цены, доступность и курс банка могут отличаться. Налоги и комиссии не учтены.',official:'Официальный сайт Roblox',picked:'Выбранные геймпассы',total:'Итого',first:'Первая покупка',next:'Далее',bonus:'Бонус',all:'Всего',moneyCost:'Примерно в валюте',refPack:'Расчёт по пакету',leftRobux:'Останется Robux',needRobux:'Не хватает Robux',noRef:'Выберите доступный пакет Robux для расчёта.',discount:'со скидкой',noteEH:'Здесь указаны только подтверждённые цены.'},
-en:{theme:'Appearance',currency:'Currency',budget:'Your budget',calc:'Recalculate',usd:'Budget in USD',best:'Best-value pack',bestHint:'Recommends one affordable pack with the most Robux per $1.',packs:'Robux packs',games:'Games',gift:'Gift: select up to 2 times',giftHint:'The Cold War discount applies only to the first donor class you buy. Gift mode lets you select one pass twice.',bonusToggle:'Include Roblox bonus',bonusNote:'Bonuses differ by pack (up to 25%) and by purchase method. Check Roblox.',select:'Select',chosen:'Selected',avail:'Available',short:'Not enough',cost:'Cost',left:'Remaining balance',perDollar:'Robux per $1',month:'/ month',monthly:'Robux every month',noMonthly:'No monthly Robux',subNote:'Monthly auto-renewing subscription. One month only.',after:'Balance after one month',swipe:'Swipe left or right.',rates:'Rates per 1 USD',refresh:'Refresh',loading:'Loading…',err:'Could not refresh rates.',noRates:'Enter a rate manually or select Refresh.',manual:'Manual rate in use.',src:'Source rates as of',cache:'Saved rate as of',invalid:'Enter a non-negative budget and a positive rate.',low:'Budget is below the smallest pack.',rateHint:'Local currency units per 1 USD. You can use your bank rate.',footer:'Pack prices and bonuses are from the Roblox website. Final prices, availability and bank rates may differ. Taxes and fees excluded.',official:'Official Roblox website',picked:'Selected game passes',total:'Total',first:'First purchase',next:'After that',bonus:'Bonus',all:'Total',moneyCost:'Approx. in currency',refPack:'Based on pack',leftRobux:'Robux left',needRobux:'Robux missing',noRef:'Select an affordable Robux pack to calculate.',discount:'discounted',noteEH:'Only confirmed prices are listed.'},
-uk:{theme:'Тема оформлення',currency:'Валюта',budget:'Твоя сума',calc:'Перерахувати',usd:'Бюджет у USD',best:'Вигідний пакет',bestHint:'Рекомендовано один доступний пакет із найбільшою кількістю Robux за $1.',packs:'Пакети Robux',games:'Ігри',gift:'Подарунок: вибрати до 2 разів',giftHint:'Знижка Cold War діє лише на перший куплений донатний клас. Режим подарунка дозволяє вибрати один геймпас двічі.',bonusToggle:'Враховувати бонус Roblox',bonusNote:'Бонус у пакетів різний (до 25%) і залежить від способу купівлі.',select:'Вибрати',chosen:'Вибрано',avail:'Доступно',short:'Не вистачає',cost:'Вартість',left:'Залишиться після купівлі',perDollar:'Robux за $1',month:'/ місяць',monthly:'Robux щомісяця',noMonthly:'Без щомісячних Robux',subNote:'Щомісячна підписка з автоподовженням. Розрахунок за один місяць.',after:'Залишиться після місяця',swipe:'Гортайте картки вліво та вправо.',rates:'Курси до 1 USD',refresh:'Оновити',loading:'Завантаження…',err:'Не вдалося оновити курси.',noRates:'Введіть курс вручну або натисніть «Оновити».',manual:'Використовується ручний курс.',src:'Курси джерела станом на',cache:'Збережений курс станом на',invalid:'Введіть суму не менше нуля та курс більше нуля.',low:'Поки не вистачає на найменший пакет.',rateHint:'Кількість місцевої валюти за 1 USD.',footer:'Ціни та бонуси пакетів взято із сайту Roblox. Остаточні ціни можуть відрізнятися. Податки та комісії не враховано.',official:'Офіційний сайт Roblox',picked:'Вибрані геймпаси',total:'Разом',first:'Перша купівля',next:'Далі',bonus:'Бонус',all:'Усього',moneyCost:'Приблизно у валюті',refPack:'Розрахунок за пакетом',leftRobux:'Залишиться Robux',needRobux:'Не вистачає Robux',noRef:'Виберіть доступний пакет Robux для розрахунку.',discount:'зі знижкою',noteEH:'Вказано лише підтверджені ціни.'},
-be:{theme:'Тэма афармлення',currency:'Валюта',budget:'Твая сума',calc:'Пералічыць',usd:'Бюджэт у USD',best:'Выгадны пакет',bestHint:'Рэкамендуецца адзін даступны пакет з найбольшай колькасцю Robux за $1.',packs:'Пакеты Robux',games:'Гульні',gift:'Падарунак: выбраць да 2 разоў',giftHint:'Зніжка Cold War дзейнічае толькі на першы набыты данатны клас. Рэжым падарунка дазваляе выбраць адзін геймпас двойчы.',bonusToggle:'Улічваць бонус Roblox',bonusNote:'Бонус у пакетаў розны (да 25%) і залежыць ад спосабу пакупкі.',select:'Выбраць',chosen:'Выбрана',avail:'Даступна',short:'Не хапае',cost:'Кошт',left:'Застанецца пасля пакупкі',perDollar:'Robux за $1',month:'/ месяц',monthly:'Robux штомесяц',noMonthly:'Без штомесячных Robux',subNote:'Штомесячная падпіска з аўтападаўжэннем. Разлік за адзін месяц.',after:'Застанецца пасля месяца',swipe:'Гартайце карткі ўлева і ўправа.',rates:'Курсы да 1 USD',refresh:'Абнавіць',loading:'Загрузка…',err:'Не ўдалося абнавіць курсы.',noRates:'Увядзіце курс уручную або націсніце «Абнавіць».',manual:'Выкарыстоўваецца ручны курс.',src:'Курсы крыніцы на',cache:'Захаваны курс на',invalid:'Увядзіце суму не меншую за нуль і курс большы за нуль.',low:'Пакуль не хапае на найменшы пакет.',rateHint:'Колькасць мясцовай валюты за 1 USD.',footer:'Цэны і бонусы пакетаў узяты з сайта Roblox. Канчатковыя цэны могуць адрознівацца. Падаткі і камісіі не ўлічаны.',official:'Афіцыйны сайт Roblox',picked:'Выбраныя геймпасы',total:'Разам',first:'Першая пакупка',next:'Далей',bonus:'Бонус',all:'Усяго',moneyCost:'Прыблізна ў валюце',refPack:'Разлік па пакеце',leftRobux:'Застанецца Robux',needRobux:'Не хапае Robux',noRef:'Выберыце даступны пакет Robux для разліку.',discount:'са зніжкай',noteEH:'Паказаны толькі пацверджаныя цэны.'}
-};
-const CITIES={ru:['Europe/Moscow','Москва'],en:['America/New_York','Washington, D.C.'],uk:['Europe/Kyiv','Київ'],be:['Europe/Minsk','Мінск']};
-const PACKS=[[240,30,299],[400,100,499],[800,200,999],[1200,300,1499],[1700,300,1999],[3150,475,3499],[4500,750,4999],[10000,1000,9999],[22500,1500,19999]].map(([robux,bonus,cents])=>({id:'r'+robux,robux,bonus,cents}));
-const PLUS=[{id:'plus',name:'Roblox Plus',cents:499,robux:0},{id:'plus500',name:'Plus 500',cents:899,robux:500},{id:'plus1000',name:'Plus 1000',cents:1299,robux:1000},{id:'plus2000',name:'Plus 2000',cents:2199,robux:2000}];
+(()=>{"use strict";
+const WORDS={ru:{theme:"Тема",cur:"Валюта",amt:"Твоя сумма",calc:"Пересчитать",usd:"Бюджет в USD",best:"Выгодный пакет",bonus:"Считать с бонусом Roblox",bonusNote:"Бонус у каждого пакета свой (до 25%). Действует при покупке на сайте, компьютере и через подарочные карты, в приложениях может отличаться.",bestHint:"Рекомендуется один доступный пакет с наибольшим количеством Robux за $1.",packs:"Пакеты Robux",sel:"Выбрать",chosen:"Выбрано",nope:"Не хватает",avail:"Доступно",bestB:"Выгодно",cost:"Стоимость",left:"Останется после покупки",picked:"Выбранная покупка",per:"Robux за $1",month:"/ месяц",noRobux:"Без ежемесячных Robux",monthR:"Robux каждый месяц",plusNote:"Подписка с автопродлением, считается один месяц. Бонус пакетов к подпискам не применяется.",plusLeft:"Останется после оплаты месяца",swipe:"Листай карточки влево и вправо.",games:"Игры",gamesHint:"Открой игру и выбери геймпассы. Коротко нажми, чтобы выбрать, или зажми на 2 секунды, чтобы увидеть подробности. Цены в Robux.",gift:"Подарок: до 2 раз один геймпасс",giftNote:"Включи, чтобы выбирать один и тот же геймпасс дважды, как при подарке другу.",first:"Первая покупка",next:"Далее",discountNote:"Скидка Cold War действует только на первый купленный донатный класс. Все следующие, включая повторный, стоят полную цену.",passes:"геймпассов",gSel:"Выбранные геймпассы",gTotal:"Всего Robux",gDisc:"Скидка первой покупки",gPack:"Минимальный пакет, которого хватит",gLeft:"Остаток Robux в выбранном пакете",gShort:"Не хватает Robux в выбранном пакете",gClear:"Сбросить выбор",inSel:"Убрать из выбора",rates:"Курсы к 1 USD",refresh:"Обновить",loading:"Загрузка…",err:"Не удалось обновить курсы. Введи курс вручную.",manual:"Используется ручной курс.",asof:"Курсы источника на",cached:"Сохранённые курсы на",rateHint:"Курс — местная валюта за 1 USD. Можно ввести курс банка. Обновление заменит ручные значения.",badAmt:"Введи сумму не меньше нуля и курс больше нуля.",tooLow:"Не хватает на минимальный пакет.",footer:"Расчёт примерный: налоги, комиссии и банковский курс не учтены. Данные взяты с Roblox и могут измениться.",official:"Официальный сайт Roblox"},
+en:{theme:"Appearance",cur:"Currency",amt:"Your budget",calc:"Recalculate",usd:"Budget in USD",best:"Best-value pack",bonus:"Include Roblox bonus",bonusNote:"Each pack has its own bonus (up to 25%). It applies on web, computer and gift cards; apps may differ.",bestHint:"Recommends one affordable pack with the most Robux per $1.",packs:"Robux packs",sel:"Select",chosen:"Selected",nope:"Not enough",avail:"Available",bestB:"Best value",cost:"Cost",left:"Remaining balance",picked:"Selected purchase",per:"Robux per $1",month:"/ month",noRobux:"No monthly Robux",monthR:"Robux every month",plusNote:"Auto-renewing subscription; one month is calculated. Pack bonuses do not apply.",plusLeft:"Balance after one month",swipe:"Swipe left or right.",games:"Games",gamesHint:"Open a game and choose game passes. Tap to select, or hold for 2 seconds for details. Prices are in Robux.",gift:"Gift: up to 2 of one pass",giftNote:"Turn on to pick the same game pass twice, like gifting a friend.",first:"First purchase",next:"Then",discountNote:"The Cold War discount applies to the first donor class only. Every later one, including a repeat, costs full price.",passes:"passes",gSel:"Selected game passes",gTotal:"Total Robux",gDisc:"First-purchase saving",gPack:"Smallest pack that covers it",gLeft:"Robux left in selected pack",gShort:"Robux short in selected pack",gClear:"Clear selection",inSel:"Remove from selection",rates:"Rates per 1 USD",refresh:"Refresh",loading:"Loading…",err:"Could not refresh rates. Enter a rate manually.",manual:"Manual rate in use.",asof:"Source rates as of",cached:"Saved rates as of",rateHint:"Local currency per 1 USD. Enter your bank rate if needed. Refresh replaces manual values.",badAmt:"Enter a non-negative budget and a positive rate.",tooLow:"Budget is below the smallest pack.",footer:"Estimates only: taxes, fees and bank rates are excluded. Data comes from Roblox and may change.",official:"Official Roblox website"},
+uk:{theme:"Тема",cur:"Валюта",amt:"Твоя сума",calc:"Перерахувати",usd:"Бюджет у USD",best:"Вигідний пакет",bonus:"Рахувати з бонусом Roblox",bonusNote:"Кожен пакет має свій бонус (до 25%). Діє на сайті, комп’ютері та з подарунковими картками.",bestHint:"Рекомендовано один доступний пакет із найбільшою кількістю Robux за $1.",packs:"Пакети Robux",sel:"Вибрати",chosen:"Вибрано",nope:"Не вистачає",avail:"Доступно",bestB:"Вигідно",cost:"Вартість",left:"Залишиться після покупки",picked:"Вибрана покупка",per:"Robux за $1",month:"/ місяць",noRobux:"Без щомісячних Robux",monthR:"Robux щомісяця",plusNote:"Підписка з автоподовженням, рахується один місяць.",plusLeft:"Залишиться після оплати місяця",swipe:"Гортай картки вліво та вправо.",games:"Ігри",gamesHint:"Відкрий гру й вибери геймпаси. Короткий дотик — вибір, утримання 2 секунди — деталі. Ціни в Robux.",gift:"Подарунок: до 2 разів один геймпас",giftNote:"Увімкни, щоб вибрати один геймпас двічі.",first:"Перша покупка",next:"Далі",discountNote:"Знижка Cold War діє лише на перший куплений донатний клас. Усі наступні коштують повну ціну.",passes:"геймпасів",gSel:"Вибрані геймпаси",gTotal:"Усього Robux",gDisc:"Знижка першої покупки",gPack:"Найменший пакет, якого вистачить",gLeft:"Залишок Robux у вибраному пакеті",gShort:"Не вистачає Robux у вибраному пакеті",gClear:"Скинути вибір",inSel:"Прибрати з вибору",rates:"Курси до 1 USD",refresh:"Оновити",loading:"Завантаження…",err:"Не вдалося оновити курси. Введи курс вручну.",manual:"Використовується ручний курс.",asof:"Курси джерела станом на",cached:"Збережені курси станом на",rateHint:"Місцева валюта за 1 USD.",badAmt:"Введи суму не менше нуля та курс більше нуля.",tooLow:"Не вистачає на мінімальний пакет.",footer:"Розрахунок приблизний: податки та комісії не враховано.",official:"Офіційний сайт Roblox"},
+be:{theme:"Тэма",cur:"Валюта",amt:"Твая сума",calc:"Пералічыць",usd:"Бюджэт у USD",best:"Выгадны пакет",bonus:"Лічыць з бонусам Roblox",bonusNote:"Кожны пакет мае свой бонус (да 25%). Дзейнічае на сайце, камп’ютары і з падарункавымі картамі.",bestHint:"Рэкамендуецца адзін даступны пакет з найбольшай колькасцю Robux за $1.",packs:"Пакеты Robux",sel:"Выбраць",chosen:"Выбрана",nope:"Не хапае",avail:"Даступна",bestB:"Выгадна",cost:"Кошт",left:"Застанецца пасля куплі",picked:"Выбраная пакупка",per:"Robux за $1",month:"/ месяц",noRobux:"Без штомесячных Robux",monthR:"Robux штомесяц",plusNote:"Падпіска з аўтападаўжэннем, лічыцца адзін месяц.",plusLeft:"Застанецца пасля аплаты месяца",swipe:"Гартай карткі ўлева і ўправа.",games:"Гульні",gamesHint:"Адкрый гульню і выберы геймпасы. Кароткі націск — выбар, ўтрыманне 2 секунды — дэталі. Цэны ў Robux.",gift:"Падарунак: да 2 разоў адзін геймпас",giftNote:"Уключы, каб выбраць адзін геймпас двойчы.",first:"Першая пакупка",next:"Далей",discountNote:"Скідка Cold War дзейнічае толькі на першы набыты данатны клас. Усе наступныя каштуюць поўную цану.",passes:"геймпасаў",gSel:"Выбраныя геймпасы",gTotal:"Усяго Robux",gDisc:"Скідка першай пакупкі",gPack:"Найменшы пакет, якога хопіць",gLeft:"Рэшта Robux у выбраным пакеце",gShort:"Не хапае Robux у выбраным пакеце",gClear:"Скінуць выбар",inSel:"Прыбраць з выбару",rates:"Курсы да 1 USD",refresh:"Абнавіць",loading:"Загрузка…",err:"Не ўдалося абнавіць курсы. Увядзі курс уручную.",manual:"Выкарыстоўваецца ручны курс.",asof:"Курсы крыніцы на",cached:"Захаваныя курсы на",rateHint:"Мясцовая валюта за 1 USD.",badAmt:"Увядзі суму не меншую за нуль і курс большы за нуль.",tooLow:"Не хапае на мінімальны пакет.",footer:"Разлік прыблізны: падаткі і камісіі не ўлічаны.",official:"Афіцыйны сайт Roblox"}};
+const PACKS=[[240,30,299],[400,100,499],[800,200,999],[1200,300,1499],[1700,300,1999],[3150,475,3499],[4500,750,4999],[10000,1000,9999],[22500,1500,19999]].map(([robux,bonus,cents])=>({id:"r"+robux,robux,bonus,cents}));
+const PLUS=[{id:"plus",name:"Roblox Plus",cents:499,robux:0},{id:"plus500",name:"Plus 500",cents:899,robux:500},{id:"plus1000",name:"Plus 1000",cents:1299,robux:1000},{id:"plus2000",name:"Plus 2000",cents:2199,robux:2000}];
 const GAMES=[
-{id:'cw',name:'Cold War',icon:'🪖',firstDiscount:true,passes:[
-{id:'gru',name:'Спецназ ГРУ',price:400,first:290},
-{id:'delta',name:'Delta Force',price:400,first:290},
-{id:'vmf',name:'Спецназ ВМФ',price:400,first:290},
-{id:'navy',name:'Navy SEALs',price:600,first:435},
-{id:'deix',name:'DE-IX',price:600,first:435},
-{id:'sas',name:'SAS',price:600,first:435},
-{id:'spies',name:'Шпионы (Spetsgruppa "A" / PSSE-B)',price:1000,first:800}]},
-{id:'eh',name:'Emergency Hamburg',icon:'🚔',firstDiscount:false,passes:[
-{id:'soc',name:'Special Operations Command',price:799},
-{id:'boss',name:'Crime Boss',price:399},
-{id:'tuning',name:'Advanced Tuning Garage',price:399},
-{id:'electric',name:'Electric Vehicles',price:349}]}];
-const $=id=>document.getElementById(id),CODES=['BYN','RUB','UAH'],KEY='rbxwell-state-v5',CACHE='rbxwell-rates-v5',TTL=864e5;
-const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
-const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const raw=read(KEY),saved=raw&&typeof raw==='object'?raw:{};
-let lang=Object.hasOwn(T,saved.lang)?saved.lang:'ru',currency=CODES.includes(saved.currency)?saved.currency:'BYN',theme=['glass','amoled','oled'].includes(saved.theme)?saved.theme:'glass';
-let selectedPack=saved.selectedPack||null,selectedPlus=saved.selectedPlus||null,openGame=saved.openGame||null,gift=saved.gift===true;
-const picks={};for(const g of GAMES){const a=saved.picks&&Array.isArray(saved.picks[g.id])?saved.picks[g.id]:[];const ids=new Set(g.passes.map(p=>p.id)),out=[];for(const id of a)if(ids.has(id)&&out.filter(x=>x===id).length<2)out.push(id);picks[g.id]=out}
-let loading=false,failed=false,sourceTime=0,cached=false,raf=0,saveTimer=0,clockTimer=0,clockFormat=null;
-const manual=new Set(),versions={BYN:0,RUB:0,UAH:0},rateInputs={},formats=new Map(),packNodes=[],planNodes=[],gameNodes=[],passNodes=[];
-const t=k=>T[lang][k]||k;
-const num=(v,d=0)=>{let f=formats.get(d);if(!f){f=new Intl.NumberFormat(lang,{minimumFractionDigits:d,maximumFractionDigits:d});formats.set(d,f)}return f.format(v)};
-const usd=v=>'$'+num(v,2),local=v=>num(v,2)+' '+currency;
-const setText=(el,s)=>{if(el.textContent!==s)el.textContent=s};
-const decimal=(v,zero=false)=>{const s=String(v).trim().replace(/[ \u00a0\u202f]/g,'').replace(/,/g,'.');return !s?(zero?0:NaN):/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)&&Number.isFinite(Number(s))?Number(s):NaN};
-const total=p=>p.robux+($('bonus').checked?p.bonus:0);
-function save(){clearTimeout(saveTimer);const manualRates={};for(const c of manual)manualRates[c]=rateInputs[c].value;write(KEY,{lang,currency,theme,amount:$('amount').value,bonus:$('bonus').checked,selectedPack,selectedPlus,openGame,gift,picks,manualRates})}
-const queueSave=()=>{clearTimeout(saveTimer);saveTimer=setTimeout(save,250)};
-const schedule=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;calculate()});queueSave()};
-
-for(const c of CODES){const row=document.createElement('div');row.className='row';const l=document.createElement('label');l.htmlFor='rate'+c;l.textContent='1 USD = '+c;const i=document.createElement('input');i.id='rate'+c;i.className='rate-input';i.inputMode='decimal';i.placeholder='—';row.append(l,i);$('rates').append(row);rateInputs[c]=i;i.addEventListener('input',()=>{manual.add(c);versions[c]++;schedule();rateStatus()})}
-
-function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-
-function buildPacks(){packNodes.length=0;const f=document.createDocumentFragment();for(const p of PACKS){const b=el('button','pack');b.type='button';b.dataset.id=p.id;const info=el('span','info'),name=el('span','name',num(p.robux)+' Robux'),price=el('span','sub'),bonus=el('span','sub green','+'+num(p.bonus)+' Robux ('+num(p.bonus/p.robux*100,1)+'%) · '+t('bonus')+' → '+num(p.robux+p.bonus)),rate=el('span','sub'),badge=el('span','badge');info.append(name,price,bonus,rate);b.append(info,badge);f.append(b);packNodes.push({p,b,price,rate,badge})}$('packs').replaceChildren(f)}
-function buildPlus(){planNodes.length=0;const f=document.createDocumentFragment();for(const p of PLUS){const c=el('article','plan'),b=el('button','action wide'),price=el('div','sub');b.type='button';b.dataset.id=p.id;c.append(el('h3','',p.name),el('div','plan-price',usd(p.cents/100)+' '+t('month')),price,el('p','note',p.robux?num(p.robux)+' '+t('monthly'):t('noMonthly')),b);f.append(c);planNodes.push({p,c,b,price})}$('plans').replaceChildren(f)}
-function buildGames(){gameNodes.length=0;passNodes.length=0;const f=document.createDocumentFragment();for(const g of GAMES){const b=el('button','game');b.type='button';b.dataset.id=g.id;b.append(el('span','game-icon',g.icon),el('span','game-name',g.name));f.append(b);gameNodes.push({g,b})}$('games').replaceChildren(f);renderPasses()}
-function renderPasses(){passNodes.length=0;const g=GAMES.find(x=>x.id===openGame);const f=document.createDocumentFragment();if(g)for(const p of g.passes){const b=el('button','pass');b.type='button';b.dataset.id=p.id;const info=el('span','info'),name=el('span','name',p.name),price=el('span','sub',g.firstDiscount?t('first')+': '+num(p.first)+' R$ · '+t('next')+': '+num(p.price)+' R$':num(p.price)+' R$'),count=el('span','pass-count','0');info.append(name,price);b.append(info,count);f.append(b);passNodes.push({p,b,count})}$('passes').replaceChildren(f)}
-
-function gameCalc(){const res=[];let sum=0;const g=GAMES.find(x=>x.id===openGame);for(const game of GAMES){const ids=picks[game.id];ids.forEach((id,i)=>{const p=game.passes.find(x=>x.id===id),disc=game.firstDiscount&&i===0;const price=disc?p.first:p.price;sum+=price;res.push({name:game.name+' · '+p.name,price,disc})})}return{sum,res}}
-function renderGamePurchase(ref,amount,rate){const box=$('gamePurchase'),{sum,res}=gameCalc();box.hidden=!res.length;if(!res.length){box.replaceChildren();return}
-const f=document.createDocumentFragment();f.append(el('h3','',t('picked')));for(const r of res){const row=el('div','row');row.append(el('span','',r.name+(r.disc?' ('+t('discount')+')':'')),el('strong','',num(r.price)+' R$'));f.append(row)}
-const tot=el('div','row');tot.append(el('span','',t('all')),el('strong','',num(sum)+' R$'));f.append(tot);
-if(ref){const usdCost=sum*ref.cents/100/total(ref);const row=el('div','row');row.append(el('span','',t('moneyCost')),el('strong','',Number.isFinite(rate)&&rate>0?'≈ '+usd(usdCost)+' · '+local(usdCost*rate):'≈ '+usd(usdCost)));f.append(row);const row2=el('div','row');row2.append(el('span','',t('refPack')),el('strong','',num(total(ref))+' Robux'));f.append(row2);const diff=total(ref)-sum,rem=el('div','remaining');rem.append(el('span','label',diff>=0?t('leftRobux'):t('needRobux')),el('div','value',num(Math.abs(diff))+' R$'));f.append(rem)}else f.append(el('p','note',t('noRef')));
-box.replaceChildren(f)}
-
-function purchase(id,item,amount,rate,sub){const box=$(id);box.hidden=!item;if(!item){box.replaceChildren();return}if(!box.firstElementChild)box.innerHTML='<h3></h3><div class="row"><span>Robux</span><strong class="item"></strong></div><div class="row"><span class="cl"></span><strong class="cost"></strong></div><div class="remaining"><span class="label"></span><div class="value"></div><div class="note"></div></div>';const cost=item.cents/100;setText(box.querySelector('h3'),t('chosen'));setText(box.querySelector('.item'),sub?item.name:num(total(item))+' Robux');setText(box.querySelector('.cl'),t('cost'));setText(box.querySelector('.cost'),usd(cost)+' · ≈ '+local(cost*rate));setText(box.querySelector('.label'),sub?t('after'):t('left'));setText(box.querySelector('.value'),'≈ '+local(Math.max(0,amount-cost*rate)));setText(box.querySelector('.note'),'≈ '+usd(Math.max(0,amount/rate-cost)))}
-
-function calculate(){const amount=decimal($('amount').value,true),rate=decimal(rateInputs[currency].value),rateOk=Number.isFinite(rate)&&rate>0,valid=Number.isFinite(amount)&&amount>=0&&rateOk&&Number.isFinite(amount/rate),budget=valid?amount/rate:NaN,cents=valid?Math.floor(budget*100+1e-7):-1;let best=null;for(const p of PACKS)if(p.cents<=cents&&(!best||total(p)*best.cents>total(best)*p.cents))best=p;const chosen=PACKS.find(p=>p.id===selectedPack&&p.cents<=cents)||best,plan=PLUS.find(p=>p.id===selectedPlus&&p.cents<=cents);
-setText($('usd'),valid?usd(budget):'—');setText($('best'),best?num(total(best))+' R$':'—');setText($('status'),!valid?t('invalid'):amount>0&&!best?t('low'):'');
-for(const n of packNodes){const ok=n.p.cents<=cents,sel=n.p===chosen;n.b.disabled=!ok;n.b.classList.toggle('best',n.p===best);n.b.classList.toggle('selected',sel);n.b.setAttribute('aria-pressed',String(sel));setText(n.price,usd(n.p.cents/100)+(rateOk?' · ≈ '+local(n.p.cents/100*rate):''));setText(n.rate,num(total(n.p)*100/n.p.cents,1)+' '+t('perDollar'));setText(n.badge,!ok?t('short'):sel?t('chosen'):n.p===best?t('best'):t('avail'))}
-for(const n of planNodes){const ok=n.p.cents<=cents,sel=n.p===plan;n.b.disabled=!ok;n.c.classList.toggle('selected',sel);n.b.setAttribute('aria-pressed',String(sel));setText(n.b,!ok?t('short'):sel?t('chosen'):t('select'));setText(n.price,rateOk?'≈ '+local(n.p.cents/100*rate)+' '+t('month'):'—')}
-purchase('packPurchase',chosen,amount,rate,false);purchase('plusPurchase',plan,amount,rate,true);
-for(const n of gameNodes){const open=n.g.id===openGame;n.b.classList.toggle('open',open);n.b.setAttribute('aria-expanded',String(open))}
-$('panel').classList.toggle('open',!!openGame);$('gift').classList.toggle('on',gift);setText($('gift'),t('gift'));$('gift').setAttribute('aria-pressed',String(gift));
-if(openGame){const arr=picks[openGame];for(const n of passNodes){const c=arr.filter(x=>x===n.p.id).length;n.b.classList.toggle('selected',c>0);setText(n.count,String(c))}}
-renderGamePurchase(chosen||best,amount,rate)}
-
-function appearance(){document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]').content=theme==='glass'?'#0b0d12':'#000000';for(const b of $('themes').children){const y=b.dataset.theme===theme;b.classList.toggle('active',y);b.setAttribute('aria-pressed',String(y))}for(const b of $('currencies').children){const y=b.dataset.code===currency;b.classList.toggle('active',y);b.setAttribute('aria-pressed',String(y))}$('symbol').textContent={BYN:'Br',RUB:'₽',UAH:'₴'}[currency]}
-function rateStatus(){const m=[];if(loading)m.push(t('loading'));if(failed)m.push(t('err'));if(manual.has(currency))m.push(t('manual'));else if(sourceTime)m.push(t(cached?'cache':'src')+' '+new Date(sourceTime).toLocaleString(lang));else if(!loading)m.push(t('noRates'));setText($('apiStatus'),m.join(' · '));$('refresh').disabled=loading}
-function clock(){if(!clockFormat){$('clock').textContent='—';return}const now=new Date(),p={};for(const x of clockFormat.formatToParts(now))p[x.type]=x.value;$('clock').textContent=p.day+':'+p.month+':'+p.year+' '+p.hour+':'+p.minute+':'+p.second;$('clock').dateTime=now.toISOString()}
-function startClock(){clearInterval(clockTimer);if(document.hidden)return;clock();clockTimer=setInterval(clock,1000)}
-function language(){document.documentElement.lang=lang;$('language').value=lang;formats.clear();for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);const [zone,city]=CITIES[lang];$('city').textContent=city;const o={timeZone:zone,day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',numberingSystem:'latn'};try{clockFormat=new Intl.DateTimeFormat('en-GB',o)}catch{try{o.timeZone='Europe/Kiev';clockFormat=new Intl.DateTimeFormat('en-GB',o)}catch{clockFormat=null}}buildPacks();buildPlus();buildGames();calculate();rateStatus();startClock()}
-
-async function loadRates(force=false){if(loading)return;loading=true;failed=false;rateStatus();const snap={...versions},ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);try{const r=await fetch('https://open.er-api.com/v6/latest/USD',{signal:ctrl.signal});if(!r.ok)throw Error();const d=await r.json();if(d.result!=='success'||d.base_code!=='USD'||!d.rates||!CODES.every(c=>Number.isFinite(d.rates[c])&&d.rates[c]>0)||!Number.isFinite(d.time_last_update_unix)||d.time_last_update_unix<=0)throw Error();const rates={};for(const c of CODES){rates[c]=d.rates[c];if(versions[c]===snap[c]&&(force||!manual.has(c))){rateInputs[c].value=rates[c];manual.delete(c)}}sourceTime=d.time_last_update_unix*1000;cached=false;write(CACHE,{rates,timestamp:sourceTime,fetchedAt:Date.now()})}catch{failed=true}finally{clearTimeout(timer);loading=false;rateStatus();calculate();save()}}
-
-$('amount').value=typeof saved.amount==='string'?saved.amount:'';$('bonus').checked=saved.bonus===true;
-const cache=read(CACHE);if(cache&&cache.rates&&Number.isFinite(cache.timestamp)&&cache.timestamp>0&&CODES.every(c=>Number.isFinite(cache.rates[c])&&cache.rates[c]>0)){for(const c of CODES)rateInputs[c].value=cache.rates[c];sourceTime=cache.timestamp;cached=true}
-if(saved.manualRates&&typeof saved.manualRates==='object')for(const c of CODES)if(typeof saved.manualRates[c]==='string'){rateInputs[c].value=saved.manualRates[c];manual.add(c)}
-
-$('amount').addEventListener('input',schedule);
-$('bonus').addEventListener('change',()=>{calculate();save()});
-$('calculate').addEventListener('click',()=>{calculate();save()});
-$('themes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;theme=b.dataset.theme;appearance();save()});
-$('currencies').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;currency=b.dataset.code;selectedPack=selectedPlus=null;appearance();calculate();rateStatus();save()});
-$('language').addEventListener('change',()=>{lang=$('language').value;language();save()});
-$('packs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;selectedPack=b.dataset.id;calculate();save()});
-$('plans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;selectedPlus=b.dataset.id;calculate();save()});
-$('games').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;openGame=openGame===b.dataset.id?null:b.dataset.id;renderPasses();calculate();save()});
-$('passes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!openGame)return;const arr=picks[openGame],id=b.dataset.id,c=arr.filter(x=>x===id).length;if(c===0)arr.push(id);else if(gift&&c===1)arr.push(id);else picks[openGame]=arr.filter(x=>x!==id);calculate();save()});
-$('gift').addEventListener('click',()=>{gift=!gift;if(!gift)for(const g of GAMES){const seen=new Set();picks[g.id]=picks[g.id].filter(id=>!seen.has(id)&&seen.add(id))}calculate();save()});
-$('refresh').addEventListener('click',()=>loadRates(true));
-function slide(d){const tr=$('plans'),f=tr.firstElementChild;if(f)tr.scrollBy({left:d*(f.getBoundingClientRect().width+12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
-$('prev').addEventListener('click',()=>slide(-1));$('next').addEventListener('click',()=>slide(1));
-document.addEventListener('visibilitychange',()=>{startClock();if(document.hidden)save()});
-addEventListener('pagehide',save);
-
-appearance();language();
-const splash=$('splash'),hold=matchMedia('(prefers-reduced-motion: reduce)').matches?150:1900;
-setTimeout(()=>{splash.classList.add('hide');setTimeout(()=>splash.remove(),700)},hold);
-if(!cached||!Number.isFinite(cache.fetchedAt)||Date.now()-cache.fetchedAt>=TTL||cache.fetchedAt>Date.now())loadRates();
+{id:"cw",name:"Cold War",icon:"🪖",discount:true,passes:[
+{id:"spies",name:{ru:"Шпионы",en:"Spies"},price:1000,first:800},
+{id:"gru",name:{ru:"ГРУ",en:"GRU"},price:400,first:290},
+{id:"delta",name:{ru:"Дельта Форс",en:"Delta Force"},price:400,first:290},
+{id:"vmf",name:{ru:"ВМФ",en:"VMF"},price:400,first:290},
+{id:"seals",name:{ru:"Нави Силс",en:"Navy SEALs"},price:600,first:435},
+{id:"deix",name:{ru:"DE-IX",en:"DE-IX"},price:600,first:435},
+{id:"sas",name:{ru:"SAS",en:"SAS"},price:600,first:435}]},
+{id:"eh",name:"Emergency Hamburg",icon:"🚔",discount:false,passes:[
+{id:"soc",name:{en:"Special Operations Command"},price:799},
+{id:"boss",name:{en:"Crime Boss"},price:399},
+{id:"tuning",name:{en:"Advanced Tuning Garage"},price:399},
+{id:"electric",name:{en:"Electric Vehicles"},price:349}]}];
+const HOLD_MS=2000,MOVE_LIMIT=10;
+const $=id=>document.getElementById(id),CODES=["BYN","RUB","UAH"],SYM={BYN:"Br",RUB:"₽",UAH:"₴"},KEY="rbxwell-state-v5",CACHE="rbxwell-rates-v5",TTL=864e5;
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const raw=read(KEY),S=raw&&typeof raw==="object"?raw:{};
+let lang=WORDS[S.lang]?S.lang:"ru",currency=CODES.includes(S.currency)?S.currency:"BYN",theme=["glass","amoled","oled"].includes(S.theme)?S.theme:"glass";
+let selPack=S.selPack||null,selPlus=S.selPlus||null,order=Array.isArray(S.order)?S.order.filter(k=>typeof k==="string"):[];
+let loading=false,failed=false,sourceTime=0,cached=false,raf=0,saveT=0,clockT=0,clockFmt=null,sheetKey=null;
+const manual=new Set(),ver={BYN:0,RUB:0,UAH:0},rin={},fmt=new Map(),packN=[],planN=[],passN=new Map(),gameN=[];
+const t=k=>WORDS[lang][k]||k,pname=p=>p.name[lang]||p.name.ru||p.name.en;
+const num=(v,d=2)=>{let f=fmt.get(d);if(!f){f=new Intl.NumberFormat(lang,{minimumFractionDigits:d,maximumFractionDigits:d});fmt.set(d,f)}return f.format(v)};
+const usd=v=>"$"+num(v),loc=v=>num(v)+" "+currency,rb=v=>num(v,0)+" R$";
+const dec=(v,z)=>{const s=String(v).trim().replace(/[\s\u00a0\u202f]/g,"").replace(/,/g,".");return !s?(z?0:NaN):/^(\d+(\.\d*)?|\.\d+)$/.test(s)&&Number.isFinite(+s)?+s:NaN};
+const setText=(e,s)=>{if(e.textContent!==s)e.textContent=s};
+const gift=()=>$("gift").checked,bonusOn=()=>$("bonus").checked,total=p=>p.robux+(bonusOn()?p.bonus:0);
+function save(){clearTimeout(saveT);const mr={};manual.forEach(c=>mr[c]=rin[c].value);write(KEY,{lang,currency,theme,amount:$("amount").value,selPack,selPlus,bonus:bonusOn(),gift:gift(),order,manualRates:mr})}
+const queue=()=>{clearTimeout(saveT);saveT=setTimeout(save,250)};
+const schedule=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;calc()});queue()};
+function longPress(el,action){let timer=0,sx=0,sy=0;
+const cancel=()=>{clearTimeout(timer);timer=0;el.classList.remove("holding")};
+el.addEventListener("pointerdown",e=>{if(e.button>0||el.disabled)return;sx=e.clientX;sy=e.clientY;delete el.dataset.lp;el.classList.add("holding");timer=setTimeout(()=>{timer=0;el.classList.remove("holding");el.dataset.lp="1";if(navigator.vibrate)try{navigator.vibrate(18)}catch{}action()},HOLD_MS)});
+el.addEventListener("pointermove",e=>{if(timer&&Math.hypot(e.clientX-sx,e.clientY-sy)>MOVE_LIMIT)cancel()});
+for(const n of["pointerup","pointercancel","pointerleave"])el.addEventListener(n,cancel);
+el.addEventListener("contextmenu",e=>e.preventDefault())}
+for(const c of CODES){const r=document.createElement("div");r.className="rate-row";r.innerHTML='<label for="rate'+c+'">1 USD = '+c+'</label><input id="rate'+c+'" class="rate-input" inputmode="decimal" placeholder="—">';$("rates").append(r);rin[c]=r.querySelector("input");rin[c].addEventListener("input",()=>{manual.add(c);ver[c]++;schedule();rateStatus()})}
+function build(){
+packN.length=planN.length=gameN.length=0;passN.clear();
+let f=document.createDocumentFragment();
+for(const p of PACKS){const b=document.createElement("button");b.type="button";b.className="pack";b.dataset.id=p.id;b.innerHTML='<span class="info"><span class="name"></span><span class="sub price"></span><span class="bon"></span><span class="sub rate"></span></span><span class="badge"></span>';b.querySelector(".name").textContent=num(p.robux,0)+" Robux";b.querySelector(".bon").textContent="+"+num(p.bonus,0)+" Robux (+"+num(p.bonus/p.robux*100,1)+"%) → "+num(p.robux+p.bonus,0);f.append(b);packN.push({p,b,price:b.querySelector(".price"),rate:b.querySelector(".rate"),badge:b.querySelector(".badge")})}
+$("packs").replaceChildren(f);
+f=document.createDocumentFragment();
+for(const p of PLUS){const c=document.createElement("article");c.className="plan";c.innerHTML='<h3></h3><div class="pp"></div><div class="sub"></div><p class="note"></p><button type="button" class="act"></button>';c.querySelector("h3").textContent=p.name;c.querySelector(".pp").textContent=usd(p.cents/100)+" "+t("month");c.querySelector(".note").textContent=p.robux?num(p.robux,0)+" "+t("monthR"):t("noRobux");const b=c.querySelector("button");b.dataset.id=p.id;f.append(c);planN.push({p,c,b,sub:c.querySelector(".sub")})}
+$("plans").replaceChildren(f);
+f=document.createDocumentFragment();
+for(const g of GAMES){const d=document.createElement("div");d.className="game";d.dataset.id=g.id;
+d.innerHTML='<button type="button" class="gh" aria-expanded="false"><span class="gi"></span><span><span class="gn"></span><span class="gc"></span></span><span class="chev">⌄</span></button><div class="gb"><div><div class="gl"></div>'+(g.discount?'<p class="note gnote"></p>':"")+"</div></div>";
+d.querySelector(".gi").textContent=g.icon;d.querySelector(".gn").textContent=g.name;d.querySelector(".gc").textContent=g.passes.length+" "+t("passes");
+const gh=d.querySelector(".gh");gh.addEventListener("click",()=>{gh.setAttribute("aria-expanded",String(d.classList.toggle("open")))});
+if(g.discount)d.querySelector(".gnote").textContent=t("discountNote");
+const gl=d.querySelector(".gl");let i=0;
+for(const p of g.passes){const b=document.createElement("button");b.type="button";b.className="pass";b.style.setProperty("--i",i++);const k=g.id+":"+p.id;b.dataset.k=k;b.innerHTML='<span><span class="pn"></span><span class="sub"></span></span><span class="cnt">0</span><span class="hold"></span>';b.querySelector(".pn").textContent=pname(p);b.querySelector(".sub").textContent=g.discount?t("first")+": "+rb(p.first)+" · "+t("next")+": "+rb(p.price):rb(p.price);
+longPress(b,()=>openSheet(k));gl.append(b);passN.set(k,{g,p,b,cnt:b.querySelector(".cnt")})}
+f.append(d);gameN.push(d)}
+$("games").replaceChildren(f)}
+function toggle(k){const c=order.filter(x=>x===k).length,max=gift()?2:1;if(c>=max)order=order.filter(x=>x!==k);else order.push(k);calc();save()}
+function openSheet(k){const n=passN.get(k);if(!n)return;sheetKey=k;const{g,p}=n;
+setText($("sheetTitle"),pname(p));setText($("sheetGame"),g.name);
+const rows=$("sheetRows");rows.textContent="";
+const add=(a,b)=>{const r=document.createElement("div");r.className="row";r.innerHTML="<span></span><strong></strong>";r.firstChild.textContent=a;r.lastChild.textContent=b;rows.append(r)};
+if(g.discount){add(t("first"),rb(p.first));add(t("next"),rb(p.price));add(t("gDisc"),"−"+rb(p.price-p.first))}else add(t("cost"),rb(p.price));
+const cover=PACKS.filter(x=>total(x)>=p.price).sort((a,b)=>a.cents-b.cents)[0];if(cover)add(t("gPack"),num(total(cover),0)+" R$ · "+usd(cover.cents/100));
+syncSheet();const d=$("sheet");if(!d.open)d.showModal()}
+function syncSheet(){if(!sheetKey)return;const c=order.filter(x=>x===sheetKey).length,max=gift()?2:1;setText($("sheetPick"),c>=max?t("inSel"):t("sel")+(c?" ("+c+"/"+max+")":""))}
+$("sheetPick").addEventListener("click",()=>{if(sheetKey){toggle(sheetKey);syncSheet()}});
+$("sheetClose").addEventListener("click",()=>$("sheet").close());
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))$("sheet").close()});
+$("sheet").addEventListener("close",()=>{sheetKey=null});
+function gamesCalc(){const cm={};for(const k of order)cm[k]=(cm[k]||0)+1;let sum=0,saved=0;const items=[],used=new Set();
+for(const k of order){const n=passN.get(k);if(!n)continue;const{g,p}=n;let price=p.price;if(g.discount&&!used.has(g.id)){price=p.first;saved+=p.price-p.first;used.add(g.id)}sum+=price;items.push({name:g.name+" — "+pname(p),price})}
+for(const[k,n]of passN){const c=cm[k]||0;if(n.cnt.textContent!==String(c)){n.cnt.textContent=c;n.cnt.classList.add("pop");setTimeout(()=>n.cnt.classList.remove("pop"),220)}n.b.classList.toggle("sel",c>0);n.b.setAttribute("aria-pressed",String(c>0))}
+return{sum,saved,items}}
+function renderGames(chosen,rate,valid){
+const{sum,saved,items}=gamesCalc(),box=$("gameBuy");
+if(!items.length){box.hidden=true;return}
+box.hidden=false;
+box.innerHTML='<h3></h3><div class="list"></div><div class="row tr"><span></span><strong></strong></div><div class="row sv"><span></span><strong></strong></div><div class="row pk"><span></span><strong></strong></div><div class="rem"><span class="l"></span><div class="v"></div></div><button type="button" class="act wide clr"></button>';
+box.querySelector("h3").textContent=t("gSel");
+const list=box.querySelector(".list");
+for(const it of items){const r=document.createElement("div");r.className="row";r.innerHTML="<span></span><strong></strong>";r.firstChild.textContent=it.name;r.lastChild.textContent=rb(it.price);list.append(r)}
+const tr=box.querySelector(".tr");tr.firstChild.textContent=t("gTotal");tr.lastChild.textContent=rb(sum);
+const sv=box.querySelector(".sv");sv.hidden=!saved;sv.firstChild.textContent=t("gDisc");sv.lastChild.textContent="−"+rb(saved);
+const pk=box.querySelector(".pk"),cover=PACKS.filter(p=>total(p)>=sum).sort((a,b)=>a.cents-b.cents)[0];
+pk.firstChild.textContent=t("gPack");pk.lastChild.textContent=cover?num(total(cover),0)+" R$ · "+usd(cover.cents/100)+(valid?" ≈ "+loc(cover.cents/100*rate):""):"—";
+const rem=box.querySelector(".rem");
+if(chosen){const diff=total(chosen)-sum;rem.querySelector(".l").textContent=t(diff>=0?"gLeft":"gShort");rem.querySelector(".v").textContent=rb(Math.abs(diff))}else rem.hidden=true;
+const clr=box.querySelector(".clr");clr.textContent=t("gClear");clr.addEventListener("click",()=>{order=[];calc();save()});syncSheet()}
+function buy(id,item,amount,rate,sub){const box=$(id);box.hidden=!item;if(!item)return;
+if(!box.firstElementChild)box.innerHTML='<h3></h3><div class="row"><span>Robux</span><strong class="it"></strong></div><div class="row"><span class="cl"></span><strong class="co"></strong></div><div class="rem"><span class="l"></span><div class="v"></div><div class="note"></div></div>';
+setText(box.querySelector("h3"),t("picked"));setText(box.querySelector(".it"),sub?item.name:num(total(item),0)+" Robux");setText(box.querySelector(".cl"),t("cost"));setText(box.querySelector(".co"),usd(item.cents/100)+" · ≈ "+loc(item.cents/100*rate));setText(box.querySelector(".l"),t(sub?"plusLeft":"left"));setText(box.querySelector(".v"),"≈ "+loc(Math.max(0,amount-item.cents/100*rate)));setText(box.querySelector(".note"),"≈ "+usd(Math.max(0,amount/rate-item.cents/100)))}
+function calc(){
+const amount=dec($("amount").value,true),rate=dec(rin[currency].value),valid=Number.isFinite(amount)&&amount>=0&&Number.isFinite(rate)&&rate>0&&Number.isFinite(amount/rate);
+const budget=valid?amount/rate:NaN,cents=valid?Math.floor(budget*100+1e-7):-1;let best=null;
+for(const p of PACKS)if(p.cents<=cents&&(!best||total(p)*best.cents>total(best)*p.cents))best=p;
+const chosen=PACKS.find(p=>p.id===selPack&&p.cents<=cents)||best,plan=PLUS.find(p=>p.id===selPlus&&p.cents<=cents)||null;
+setText($("usd"),valid?usd(budget):"—");setText($("best"),best?num(total(best),0)+" R$":"—");
+setText($("status"),!valid?t("badAmt"):amount>0&&!best?t("tooLow"):"");
+for(const n of packN){const ok=n.p.cents<=cents,s=n.p===chosen;n.b.disabled=!ok;n.b.classList.toggle("best",n.p===best);n.b.classList.toggle("sel",s);n.b.setAttribute("aria-pressed",String(s));
+setText(n.price,usd(n.p.cents/100)+(valid?" · ≈ "+loc(n.p.cents/100*rate):""));setText(n.rate,num(total(n.p)*100/n.p.cents,1)+" "+t("per"));
+setText(n.badge,!ok?t("nope"):s?t("chosen")+(n.p===best?" · "+t("bestB"):""):n.p===best?t("bestB"):t("avail"))}
+for(const n of planN){const dis=n.p.cents>cents,s=n.p===plan;n.b.disabled=dis;n.c.classList.toggle("sel",s);n.b.setAttribute("aria-pressed",String(s));setText(n.b,dis?t("nope"):s?t("chosen"):t("sel"));setText(n.sub,valid?"≈ "+loc(n.p.cents/100*rate)+" "+t("month"):"—")}
+buy("packBuy",valid?chosen:null,amount,rate,false);buy("plusBuy",plan,amount,rate,true);
+renderGames(valid?chosen:null,rate,valid)}
+function look(){document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]').content=theme==="glass"?"#0b0d12":"#000";for(const b of $("themes").children){const on=b.dataset.v===theme;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))}for(const b of $("currencies").children){const on=b.dataset.v===currency;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))}$("sym").textContent=SYM[currency]}
+function rateStatus(){const m=[];if(loading)m.push(t("loading"));if(failed)m.push(t("err"));if(manual.has(currency))m.push(t("manual"));else if(sourceTime)m.push(t(cached?"cached":"asof")+" "+new Date(sourceTime).toLocaleString(lang));setText($("apiStatus"),m.join(" · "));$("refresh").disabled=loading}
+function clock(){try{const p={};for(const x of clockFmt.formatToParts(new Date()))p[x.type]=x.value;setText($("clock"),p.day+":"+p.month+":"+p.year+" "+p.hour+":"+p.minute+":"+p.second)}catch{setText($("clock"),"—")}}
+function startClock(){clearInterval(clockT);if(document.hidden)return;clock();clockT=setInterval(clock,1e3)}
+function language(){document.documentElement.lang=lang;$("language").value=lang;fmt.clear();document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+const C={ru:["Europe/Moscow","Москва"],en:["America/New_York","Washington, D.C."],uk:["Europe/Kyiv","Київ"],be:["Europe/Minsk","Мінск"]}[lang];$("city").textContent=C[1];
+const o={timeZone:C[0],day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",numberingSystem:"latn"};
+try{clockFmt=new Intl.DateTimeFormat("en-GB",o)}catch{try{o.timeZone="Europe/Kiev";clockFmt=new Intl.DateTimeFormat("en-GB",o)}catch{clockFmt=null}}
+const open=new Set(gameN.filter(d=>d.classList.contains("open")).map(d=>d.dataset.id));
+build();gameN.forEach(d=>{if(open.has(d.dataset.id)){d.classList.add("open");d.querySelector(".gh").setAttribute("aria-expanded","true")}});calc();rateStatus();startClock()}
+async function loadRates(force){if(loading)return;loading=true;failed=false;rateStatus();const snap={...ver},ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12e3);
+try{const r=await fetch("https://open.er-api.com/v6/latest/USD",{signal:ac.signal});if(!r.ok)throw 0;const d=await r.json();
+if(d.result!=="success"||d.base_code!=="USD"||!d.rates||!CODES.every(c=>Number.isFinite(d.rates[c])&&d.rates[c]>0)||!(d.time_last_update_unix>0))throw 0;
+const rates={};for(const c of CODES){rates[c]=d.rates[c];if(ver[c]===snap[c]&&(force||!manual.has(c))){rin[c].value=rates[c];manual.delete(c)}}
+sourceTime=d.time_last_update_unix*1e3;cached=false;write(CACHE,{rates,timestamp:sourceTime,fetchedAt:Date.now()})}catch{failed=true}finally{clearTimeout(tm);loading=false;rateStatus();calc();save()}}
+$("amount").value=typeof S.amount==="string"?S.amount:"";$("bonus").checked=S.bonus===true;$("gift").checked=S.gift===true;
+const cache=read(CACHE);if(cache&&cache.rates&&cache.timestamp>0&&CODES.every(c=>cache.rates[c]>0)){CODES.forEach(c=>rin[c].value=cache.rates[c]);sourceTime=cache.timestamp;cached=true}
+if(S.manualRates)for(const c of CODES)if(typeof S.manualRates[c]==="string"){rin[c].value=S.manualRates[c];manual.add(c)}
+$("amount").addEventListener("input",schedule);$("calc").addEventListener("click",()=>{calc();save()});
+$("bonus").addEventListener("change",()=>{calc();save()});
+$("gift").addEventListener("change",()=>{if(!gift()){const seen=new Set();order=order.filter(k=>!seen.has(k)&&seen.add(k))}calc();save()});
+$("themes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;theme=b.dataset.v;look();save()});
+$("currencies").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;currency=b.dataset.v;selPack=selPlus=null;look();calc();rateStatus();save()});
+$("language").addEventListener("change",()=>{lang=$("language").value;language();save()});
+$("packs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;selPack=b.dataset.id;calc();save()});
+$("plans").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;selPlus=b.dataset.id;calc();save()});
+$("games").addEventListener("click",e=>{const b=e.target.closest(".pass");if(!b)return;if(b.dataset.lp){delete b.dataset.lp;return}toggle(b.dataset.k)});
+$("refresh").addEventListener("click",()=>loadRates(true));
+const slide=d=>{const tr=$("plans"),f=tr.firstElementChild;if(f)tr.scrollBy({left:d*(f.getBoundingClientRect().width+12),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+$("prev").addEventListener("click",()=>slide(-1));$("next").addEventListener("click",()=>slide(1));
+document.addEventListener("visibilitychange",()=>{startClock();if(document.hidden)save()});addEventListener("pagehide",save);
+look();language();
+const sp=$("splash");setTimeout(()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),600)},matchMedia("(prefers-reduced-motion: reduce)").matches?50:1400);
+if(!cached||!(cache.fetchedAt>0)||Date.now()-cache.fetchedAt>=TTL||cache.fetchedAt>Date.now())loadRates();
 })();
 </script></body></html>
